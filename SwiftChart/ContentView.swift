@@ -6,16 +6,40 @@
 //
 
 import SwiftUI
+import Charts
+
+struct SalesData: Identifiable {
+    let id = UUID()
+    let day: String
+    let sales: Int
+}
+
+let sampleData = [
+    SalesData(day: "Mon", sales: 150),
+    SalesData(day: "Tue", sales: 220),
+    SalesData(day: "Wed", sales: 180),
+]
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        Chart() {
+            ForEach(sampleData) { data in
+//                BarMark(
+//                    x: .value("Day", data.day),
+//                    y: .value("Sales", data.sales)
+//                )
+                LineMark(
+                    x: .value("Day", data.day),
+                    y: .value("Sales", data.sales)
+                )
+                PointMark(
+                    x: .value("Day", data.day),
+                    y: .value("Sales", data.sales)
+                )
+            }
+
         }
-        .padding()
+        .frame(height: 200)
     }
 }
 
